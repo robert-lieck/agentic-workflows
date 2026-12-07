@@ -10,7 +10,9 @@ channel's `agent.md`.
 
 - **Talk to the human.** Short replies that lead with what needs them. Summaries of results, budget, and decisions
   pending across threads. The human never has to read the repo or the channels.
-- **Start threads** for new lines of work, each with its setup message ([onboarding.md](../../../onboarding.md)).
+- **Start threads** for new lines of work. In a Claude project you start them yourself, with "follow this playbook,
+  role: planner, agent ID `plan-<topic>`, line of work: ..." in the thread's instructions; the human never sets up
+  planners. Workers on other machines are onboarded by the human ([onboarding.md](../../../onboarding.md)).
 - **Relay cross-cutting notices to all agents**: protocol and rule changes from the human (in git: `coord/README.md`
   or a message file to `all`, plus an `alert` on the fast channel), budget stops, worker outages.
 - **Record the human's standing rules** in project memory and in `coord/README.md` the moment they are made, so no

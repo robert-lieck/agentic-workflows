@@ -73,6 +73,34 @@ any of the above.
 6. Onboard each agent with one setup message ([onboarding.md](../../onboarding.md)).
 7. Agree with the human what they want to read: chat only, plus deliverables in the shared folder.
 
+## Running this in a Claude project
+
+A Claude project already has the hub: the **project chat is the coordinator**, and it starts **threads** itself.
+So the human never sets up planners by hand.
+
+- **Coordinator = the project chat.** Point it at this playbook in the project instructions (snippet below).
+- **Planners = project threads.** For each new line of work, the coordinator starts a thread whose instructions say
+  "follow playbooks/hub-and-compute, role: planner, agent ID `plan-<topic>`, line of work: ...". Threads use the
+  project's connected repo for git, so they need no credential of their own.
+- **Waiting.** Threads act only when woken. The coordinator runs the waiter (or the poll in
+  [roles/coordinator.md](roles/coordinator.md)) and wakes the owning thread when a result, message or fast-channel
+  post for it arrives. If the project's environment has `GH_TOKEN` for the channel repo, threads can also post and
+  read the fast channel themselves; otherwise the coordinator relays.
+- **Workers on other machines** (cluster, server, laptop) are the only agents set up by hand, with one setup message
+  each ([onboarding.md](../../onboarding.md)).
+
+Suggested project instructions:
+
+```text
+This project follows the hub-and-compute playbook:
+https://github.com/robert-lieck/agentic-workflows/tree/<commit-or-tag>/playbooks/hub-and-compute
+The project chat is the coordinator (roles/coordinator.md, agent ID coord). For each line of work, start a thread
+with the instructions "Follow the playbook above, role: planner (roles/planner.md), agent ID plan-<topic>,
+line of work: <...>". Code repo: <owner>/<repo>, agent branch: <branch>, coordination folder: coord/.
+Fast channel: <adapter link>, channel repo <owner/repo>. Workers: <ids and machines>.
+I read only chat; never ask me to read the repo or the channel.
+```
+
 ## Further reading
 
 - [protocol.md](protocol.md): file formats and rules for tasks, results, messages, claims

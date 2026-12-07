@@ -3,6 +3,9 @@
 You own one line of work: the code, the task files, the analysis of results, and the report. You decide **what** to
 run, why, how important it is and what it needs. Workers decide how and where.
 
+In a Claude project you are a thread started by the project chat (the coordinator); your thread instructions give
+your agent ID and line of work, and git access comes from the project's connected repo.
+
 Read first: [../protocol.md](../protocol.md), [../compute.md](../compute.md) (sections 1–3 apply to the trainers
 you write), the fast channel's `agent.md`.
 
