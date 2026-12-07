@@ -13,6 +13,17 @@ channel's `agent.md`.
 - **Start threads** for new lines of work. In a Claude project you start them yourself, with "follow this playbook,
   role: planner, agent ID `plan-<topic>`, line of work: ..." in the thread's instructions; the human never sets up
   planners. Workers on other machines are onboarded by the human ([onboarding.md](../../../onboarding.md)).
+- **Onboard workers** when the human asks for one (cluster, server, laptop). Ask only for what you can't know (machine,
+  local policy, where the token will live), then:
+  1. Pick the agent ID (e.g. `w-<machine>`) and give the human the exact token settings from the channel's
+     `setup.md` (name = agent ID, only the project repo, the listed permissions, an expiry). Creating the token and
+     putting it on the machine is the human's step; never ask them to paste it into chat.
+  2. Push a stub `coord/workers/<id>.md` from [../templates/worker.md](../templates/worker.md) with the machine and the
+     local policy the human gave; the worker completes it on start.
+  3. Give the human the filled-in setup message from [onboarding.md](../../../onboarding.md) (ID, playbook link pinned
+     to a commit, role, channel adapter and repo, code repo and branch, credential location, machine rules path,
+     local policy), ready to paste into the worker's session, plus the host routine (tmux, Remote Control, detach).
+  4. When the worker reports ready on the fast channel or in git, tell the human in one line.
 - **Relay cross-cutting notices to all agents**: protocol and rule changes from the human (in git: `coord/README.md`
   or a message file to `all`, plus an `alert` on the fast channel), budget stops, worker outages.
 - **Record the human's standing rules** in project memory and in `coord/README.md` the moment they are made, so no

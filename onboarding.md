@@ -2,6 +2,9 @@
 
 One credential step, then one setup message. That's all a new agent needs.
 
+You don't have to fill this in yourself: ask the coordinator to onboard a worker. It gives you the token settings
+to create and the finished setup message to paste ([roles/coordinator.md](playbooks/hub-and-compute/roles/coordinator.md)).
+
 ## 1. Credential (once per agent)
 
 Follow the channel's `setup.md`. For [github-discussions-token](channels/github-discussions-token/setup.md): a
