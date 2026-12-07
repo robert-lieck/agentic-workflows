@@ -84,8 +84,11 @@ So the human never sets up planners by hand.
   project's connected repo for git, so they need no credential of their own.
 - **Waiting.** Threads act only when woken. The coordinator runs the waiter (or the poll in
   [roles/coordinator.md](roles/coordinator.md)) and wakes the owning thread when a result, message or fast-channel
-  post for it arrives. If the project's environment has `GH_TOKEN` for the channel repo, threads can also post and
-  read the fast channel themselves; otherwise the coordinator relays.
+  post for it arrives.
+- **Fast channel: use [github-issue-token](../../channels/github-issue-token/).** Cloud sessions reach GitHub only
+  through the REST API (GraphQL is blocked), so they **cannot post to GitHub Discussions**, only read it. The issue
+  adapter is REST-only: the coordinator and every thread can read and post with the project's existing GitHub
+  access, and workers use the same script with their own token.
 - **Workers on other machines** (cluster, server, laptop) are the only agents set up by hand, with one setup message
   each ([onboarding.md](../../onboarding.md)).
 

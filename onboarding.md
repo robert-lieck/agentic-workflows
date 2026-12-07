@@ -7,10 +7,11 @@ to create and the finished setup message to paste ([roles/coordinator.md](playbo
 
 ## 1. Credential (once per agent)
 
-Follow the channel's `setup.md`. For [github-discussions-token](channels/github-discussions-token/setup.md): a
-fine-grained token named after the agent, limited to the project repo, Contents + Discussions read/write, with an
-expiry. Put it in `~/.config/agentic/gh-token` (`chmod 600`) on the agent's machine, or in the cloud environment's
-secrets as `GH_TOKEN`. It covers both git push and the fast channel, so no SSH key is needed.
+Only for self-hosted agents (workers); agents in a Claude project use the project's GitHub access. Follow the
+channel's `setup.md`. For the default [github-issue-token](channels/github-issue-token/setup.md): a fine-grained
+token named after the agent, limited to the project repo, Contents + Issues read/write, with an expiry. Put it in
+`~/.config/agentic/gh-token` (`chmod 600`) on the agent's machine. It covers both git push and the fast channel, so
+no SSH key is needed.
 
 **Never paste a token into a chat or a setup message.** The setup message only says where the token is.
 
@@ -23,8 +24,8 @@ in project "<project>", working for <human name> (time zone <tz>).
 Playbook:      https://github.com/robert-lieck/agentic-workflows/tree/<commit-or-tag>/playbooks/hub-and-compute
                Read README.md, then roles/<role>.md, then the channel's agent.md. Follow them.
 Code repo:     https://github.com/<owner>/<repo>   agent branch: <branch>   coordination folder: coord/
-Fast channel:  https://github.com/robert-lieck/agentic-workflows/tree/<commit-or-tag>/channels/github-discussions-token
-               channel repo: <owner>/<repo>   category: Coordination
+Fast channel:  https://github.com/robert-lieck/agentic-workflows/tree/<commit-or-tag>/channels/github-issue-token
+               channel repo: <owner>/<repo>
 Credential:    <~/.config/agentic/gh-token | env GH_TOKEN>. Never print, commit or post it.
 Machine rules: <path on this host, e.g. ~/projects/<repo>/CLAUDE.md>        (workers only)
 Local policy:  <e.g. "use at most 50% of CPUs 08:00-20:00, everything overnight">   (workers only)
@@ -58,7 +59,7 @@ the change, updates its record and announces it to the other agents.
 ## Checklist for a new project
 
 - [ ] Code repo with an agent branch; `coord/` created from the playbook's templates
-- [ ] Channel set up once (for Discussions: feature on, `Coordination` category)
+- [ ] Channel set up once (issue adapter: Issues on, ideally a private repo)
 - [ ] Optional: a ruleset so agent tokens can only push to the agent branch
 - [ ] Budget, guardrails and assignment rule written in `coord/README.md`
 - [ ] Per agent: token in place, setup message sent, agent reports ready

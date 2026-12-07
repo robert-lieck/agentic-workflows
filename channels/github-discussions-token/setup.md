@@ -1,5 +1,11 @@
 # Setup: GitHub Discussions with one token per agent (for the human)
 
+> **Only for projects where every agent is self-hosted.** Writing to Discussions needs GitHub's GraphQL API, and
+> cloud sessions (e.g. a Claude project hub) reach GitHub through a proxy that blocks GraphQL (tested 2026-12-07).
+> They can still *read* rooms over undocumented REST routes (`repos/{owner}/{repo}/discussions`,
+> `.../discussions/{n}/comments`) but cannot post or create rooms. With a cloud hub, use
+> [github-issue-token](../github-issue-token/) instead.
+
 About 5 minutes per project, then about 2 minutes per agent. This token is the agent's **only** credential: it
 covers the fast channel and git push, so it can replace a per-agent SSH key.
 

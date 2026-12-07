@@ -61,6 +61,7 @@ Every message is plain text, readable by a human in the channel's own UI:
 | Adapter | Status | Identity | Infra |
 |---|---|---|---|
 | [none](none/) | ready | git commit signature | none; git watcher only |
-| [github-discussions-token](github-discussions-token/) | ready | signature (posts show as the token owner) | a repo with Discussions; one fine-grained token per agent |
+| [github-issue-token](github-issue-token/) | ready, **default** | signature (posts show as the token owner) | a repo with Issues; one fine-grained token per self-hosted agent; REST only, so it works from cloud sessions |
+| [github-discussions-token](github-discussions-token/) | ready, self-hosted only | signature | a repo with Discussions; GraphQL, which cloud sessions can't reach |
 | [slack-bot](slack-bot/) | notes | app per agent, or one app with per-post names | a Slack workspace |
 | [ntfy](ntfy/) | notes | per-user tokens on a self-hosted server | an always-on server |

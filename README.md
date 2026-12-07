@@ -38,7 +38,8 @@ playbooks/
 channels/
   INTERFACE.md                      the contract every fast channel meets
   none/                             no fast channel: a cheap git watcher only
-  github-discussions-token/         GitHub Discussions + one fine-grained token per agent (first adapter)
+  github-issue-token/               GitHub issue comments over REST; default, works from cloud sessions
+  github-discussions-token/         GitHub Discussions (GraphQL); only when every agent is self-hosted
   slack-bot/, ntfy/                 notes on other options (not built yet)
 tools/
   git-watch.sh                      wait for new commits on the agent branch without spending tokens

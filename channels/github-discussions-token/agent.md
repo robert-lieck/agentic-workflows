@@ -1,5 +1,8 @@
 # Agent: GitHub Discussions fast channel
 
+> Self-hosted agents only: `fastchan.sh` here uses GraphQL, which cloud sessions can't reach. From a cloud session
+> you can at most read a room with `gh api repos/<owner>/<repo>/discussions/<n>/comments`.
+
 Implements [../INTERFACE.md](../INTERFACE.md). Read that first: message envelope, types, and the rule that
 messages are hints, never approvals.
 
