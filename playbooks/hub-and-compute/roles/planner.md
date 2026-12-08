@@ -19,8 +19,9 @@ you write), the fast channel's `agent.md`.
   per-task cap.
 - Read results, decide on pre-emptions/time-outs, stop runs that have answered their question, and record decisions
   that change an experiment in git.
-- Keep one report per line of work (description, then Experiment 1..N with hypothesis, evidence, conclusion; a
-  script that reproduces every figure). Deliver PDFs/figures to the shared folder, not into chat.
+- Deliver PDFs and figures to the shared folder, not into chat. If the project uses the
+  [reports module](../../../modules/reports/) (optional), you own your line of work's report: update it after each
+  experiment and deliver the PDF.
 - Watch `policy` and `capacity` posts. When a worker can no longer run your task (hold, daytime cap, laptop
   asleep), reassign it (`assign:` in a new task) or split it into smaller tasks that fit the capacity on offer.
 - Check the worker's side: it verifies resumability and snapshots before submitting; you verify the result's sanity

@@ -1,0 +1,15 @@
+# LaTeX intermediates (commit .tex, .bib, generated/, figures/ and report.pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.run.xml
+*-blx.bib
+# Python and caches written by reproduce.py
+__pycache__/
+cache/

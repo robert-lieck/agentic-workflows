@@ -95,6 +95,8 @@ So the human never sets up planners by hand.
   access, and workers use the same script with their own token.
 - **Workers on other machines** (cluster, server, laptop) are the only agents set up by hand, with one setup message
   each ([onboarding.md](../../onboarding.md)).
+- **Optional modules.** To have each planner keep a LaTeX/PDF report per line of work, add the snippet from
+  [modules/reports](../../modules/reports/#opting-in) to the project instructions. Leave it out otherwise.
 
 Suggested project instructions:
 
@@ -115,3 +117,4 @@ I read only chat; never ask me to read the repo or the channel.
 - [budget.md](budget.md): ledger and thresholds
 - [incidents.md](incidents.md): what went wrong and the rule each incident produced
 - [open-questions.md](open-questions.md)
+- [../../modules/](../../modules/): optional add-ons, e.g. [research reports](../../modules/reports/)

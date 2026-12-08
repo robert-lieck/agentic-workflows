@@ -1,0 +1,100 @@
+% Report for one line of work. Rules: ../../README.md (modules/reports in the playbook repo).
+% Build: python ../reproduce.py && latexmk -pdf report.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% Numbers in the text come from here (written by reproduce.py), never typed by hand.
+\InputIfFileExists{generated/exp1-macros.tex}{}{\typeout{Run reproduce.py first}}
+
+% Short helpers for the experiment template.
+\newcommand{\setup}{\paragraph{Setup.}}
+\newcommand{\hypothesis}{\paragraph{Hypothesis.}}
+\newcommand{\results}{\paragraph{Results.}}
+\newcommand{\conclusion}{\paragraph{Conclusion.}}
+
+\title{<Model name>: <one-line description>}
+\author{\texttt{models/<name>/} \\ \small Idea: <person>, <date>}
+\date{Last updated \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% Keep current: rewrite when conclusions change, never append. A reader of the abstract alone gets the state.
+<What the model is in one sentence.> <Main findings so far, with key numbers and seed counts, e.g.:>
+On <data>, the model reaches a loss of \expOneModelLoss{} against \expOneBaselineLoss{} for the baseline
+(\expOneSeeds{} seeds, Experiment~\ref{exp:1}). <What is not yet known.>
+\end{abstract}
+
+\section{Model}
+\label{sec:model}
+% Enough detail to reimplement without the code: architecture, equations, losses, training procedure,
+% schedules, the hyperparameters that matter. Say how it relates to prior work and differs from it.
+<Description.> The approach builds on \citet{mackay2003information}; unlike it, <difference>.
+
+\subsection{v1: <name>}
+\label{sec:v1}
+<The first version.>
+
+% \subsection{v2: <what changed>}
+% State exactly what changed relative to v1. Keep the v1 description: earlier experiments refer to it.
+
+\section{Data and evaluation}
+\label{sec:data}
+\begin{itemize}
+  \item \textbf{Data:} <datasets or presets, splits, noise levels>.
+  \item \textbf{Metrics:} <definitions>.
+  \item \textbf{Reference points:} <oracle floor or entropy bound, trivial baselines>, and how they were computed.
+\end{itemize}
+
+\section{Experiments}
+\label{sec:experiments}
+% Numbered in the order run. One change per experiment where possible.
+
+\subsection{Experiment 1: <short name>}
+\label{exp:1}
+\setup Model v1 (\S\ref{sec:v1}) on <data>; \expOneSeeds{} seeds; ran on <VM / worker id, task NNN>.
+Changed from the previous experiment: <nothing, first experiment>.
+
+\hypothesis <Written before looking at the results: what we expect and why.>
+
+\results Table~\ref{tab:exp1}\IfFileExists{figures/exp1.pdf}{ and Figure~\ref{fig:exp1}}{}.
+<Every claim cites a number, table or figure. Include sanity checks: oracle reproduced, parity with reference
+code.>
+
+\InputIfFileExists{generated/exp1-table.tex}{}{}
+\IfFileExists{figures/exp1.pdf}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.5\linewidth]{figures/exp1.pdf}
+  \caption{Experiment 1: per-seed loss.}
+  \label{fig:exp1}
+\end{figure}}{}
+
+\conclusion <What the evidence supports, what it does not, and the next step it suggests.>
+
+% \paragraph{Erratum (<date>).} When a later result overturns this one: fix the text, tables and abstract above,
+% then say here what changed, why, and the commit of the earlier version.
+
+% \subsection{Experiment 2: <short name>} ... copy the template above.
+
+\section{Discussion}
+\label{sec:discussion}
+<Optional: conclusions across experiments.>
+
+\paragraph{Open questions.}
+\begin{itemize}
+  \item <...>
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

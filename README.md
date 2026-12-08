@@ -3,12 +3,13 @@
 Playbooks for coordinating several AI agents (chat threads, long-lived sessions on servers or clusters, a laptop)
 on one project, with one human in charge.
 
-The library has two independent parts, so any playbook works with any channel:
+The library has two independent parts (plus optional modules), so any playbook works with any channel:
 
 | Part | What it defines | Where |
 |---|---|---|
 | **Playbooks** | Roles, rules and file formats for a way of working. Git is always the durable record. | [`playbooks/`](playbooks/) |
 | **Fast channels** | A chat-like, unversioned channel for quick coordination ("is 043 ready?", "I take 043", "A100s free now"). Every adapter meets one contract. | [`channels/`](channels/) |
+| **Modules** (optional) | Add-ons a project opts into, e.g. research reports. The core workflow never needs them. | [`modules/`](modules/) |
 
 Playbooks only ever say "the fast channel". Which one is used is decided per project in the agent's setup message.
 
@@ -42,6 +43,8 @@ channels/
   github-issue-token/               GitHub issue comments over REST; default, works from cloud sessions
   github-discussions-token/         GitHub Discussions (GraphQL); only when every agent is self-hosted
   slack-bot/, ntfy/                 notes on other options (not built yet)
+modules/                            optional add-ons any project can enable
+  reports/                          one LaTeX/PDF report per line of work, with a skeleton
 remote-shell/                       control a machine where Claude can't run: a signed-command shell
                                     over a private channel (rsh.py), driven by a hub session
 tools/

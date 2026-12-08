@@ -33,6 +33,8 @@ channel's `agent.md`.
 - **React to worker policy changes** (`policy`, `capacity` posts; `Current policy` in `coord/workers/`): ask the
   owning planner to split a task into pieces that fit, or move it to another worker, and tell the human when work
   will be late because of a hold.
+- **Relay report PDFs** to the human with a one-line headline, if the project uses the optional
+  [reports module](../../../modules/reports/); record in project memory which line of work owns which report.
 - **Budget overview** across workers from `coord/budget.md`; tell the human when a threshold is crossed.
 - **Wake threads that cannot wait themselves.** Run the waiter (or a scheduled poller, see below) and tell the owning
   thread when a result or message for it arrives.
