@@ -26,6 +26,10 @@ A human, a **coordinator** that talks with them, one **planning thread** per lin
 | **Planner** | one chat thread per line of work, often on an ephemeral VM | code, task files, analysis, reports, small local runs | run long jobs on its own VM; tell workers where to run | [roles/planner.md](roles/planner.md) |
 | **Worker** | long-lived session on a compute host | its machine and the human's local policy for it (capacity windows, holds), turning tasks into jobs, monitoring, run control, results, budget ledger; announcing capacity and policy changes | change the experiment; run heavy work on the login node; delete valuable checkpoints without asking | [roles/worker.md](roles/worker.md) |
 
+**A machine that can't run Claude** (unsupported architecture, 2FA-only SSH) still gets a worker: a hub thread takes
+the worker role and drives the machine through a [remote-shell worker](../../remote-shell/), a dumb script that runs
+signed commands from a private channel.
+
 Each agent has an **agent ID** (e.g. `coord`, `plan-tokenizer`, `w-cluster-a`, `w-laptop`) given in its setup
 message. Groups for addressing: `all`, `workers`, `planners`, `coord`.
 

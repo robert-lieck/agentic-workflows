@@ -15,6 +15,7 @@ Playbooks only ever say "the fast channel". Which one is used is decided per pro
 ## Start here
 
 - **Human, adding an agent:** [`onboarding.md`](onboarding.md). One setup message, at most one credential step.
+- **A machine that can't run Claude** (unsupported CPU, 2FA-only SSH, site rules): [`remote-shell/`](remote-shell/).
 - **Agent, just told to follow a playbook:** read the playbook's `README.md`, then your role file, then the channel's
   `agent.md`. Follow them in that order of precedence: the human's words in your own chat, then your machine rules,
   then your role file, then the playbook.
@@ -41,6 +42,8 @@ channels/
   github-issue-token/               GitHub issue comments over REST; default, works from cloud sessions
   github-discussions-token/         GitHub Discussions (GraphQL); only when every agent is self-hosted
   slack-bot/, ntfy/                 notes on other options (not built yet)
+remote-shell/                       control a machine where Claude can't run: a signed-command shell
+                                    over a private channel (rsh.py), driven by a hub session
 tools/
   git-watch.sh                      wait for new commits on the agent branch without spending tokens
 ```

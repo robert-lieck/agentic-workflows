@@ -40,6 +40,9 @@ Pin `<commit-or-tag>` so agents read the same version of the playbook while a pr
 
 ## 3. Worker host (servers, clusters, laptops)
 
+If the host can't run Claude, use a [remote-shell worker](remote-shell/) instead: one token, one public key and one
+script on the host, and the worker's thinking runs in a hub thread.
+
 ```bash
 tmux new -s agent                 # survives logout; reattach with: tmux attach -t agent
 cd <repo> && git checkout <branch>
